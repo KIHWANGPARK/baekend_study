@@ -3,10 +3,12 @@ spring:
     import: optional:file:.env[.properties]
   application:
     name: demo
+  elasticsearch:
+    uris: http://localhost:9200
   datasource:
     url: jdbc:postgresql://${DB_HOST:localhost}:${DB_PORT:5432}/${DB_NAME:postgres}
-    username: ${DB_USERNAME:}
-    password: ${DB_PASSWORD:}
+    username: postgres
+    password: fhfprtm1
     driver-class-name: org.postgresql.Driver
   jpa:
     hibernate:
@@ -19,7 +21,7 @@ spring:
 
 payment:
   toss:
-    secret-key: ${TOSS_PAYMENT_SECRET}
+    secret-key: test_sk_5OWRapdA8dz4w10BQmDXVo1zEqZK
 
 api:
   init: /api/v1
@@ -30,8 +32,9 @@ settlement:
     actor-id: 00000000-0000-0000-0000-000000000000
 
 jwt:
-  private-key: ${PRIVATE_KEY}
-  public-key: ${PUBLIC_KEY}
+  private-key: MIIEvgIBADANBgkqhkiG9w0BAQEFAASCBKgwggSkAgEAAoIBAQDAdDeddj9gJA5W7Bgh327nxAoDiB4ToXw1bb4EHGHKT0tSmIqsGEulNoOYidJ5o5j9n64T9tKX5+k7Zez2FH/Mo4zgITe2aTydaJluc0w3b+YydzHkOagBAnDk9JvSZbjT4t4aJVNHFS5+SpUiqXSQmAqoGojJ7KTq6L71I9SQXlOS9VfAZyAJROeTKmXpV6DZ0xHB4orlVRmLhAlwq5q/WE9ucDbaKu4/QScWfLs7Cn3EDs03vVjeLD0EzxdpPwm0XEaZnVe2rXv5BJYUTiGh9sNt3Qtzf4FMQ0/JFYwZf7WeCzf1Vb67fHVTIs8ymWog74vMencKLgYAUuChdtLJAgMBAAECggEAJgRPICnFpyY4Nu94bOiILfxJxhzTZClYMe21xXYd0ysKxAwiCJDcEIzOPgmrrB+nDyLF7mepfhxvtC4UOyAdhr0gDP5C1SPAt498D5dzDNhr7rghAOZqy5hB2NiBF3TEqAZ+vUd2RepnPsdY4nn67r06Da8AKnM2uLi1UBN93+6KYM8FcqAtF6i7wD8RalZp8Bbs702yMaR6CHKUzoi8ZqYmk1U6Z8vhNKvhOzeK853Dr7JV01f8rtQkN46jr08EiO46OuDOFSGaCr+HLBu70iTvWdDRdXy1gZ5tC5e3PAKn4N6tAyBcJkIwtjTI6UdB1YFT8nnvw7TNr6C7xH+dSQKBgQDpngZ3FhMg+n5EudI3eyQCXyJjAkNgoABGH11RdFnL3hpjMaYtF/0rc3A/Y+YCp+YIa6XOQ/iVvcS+aXrIfWcV0ovveZ6HFPpVjYrTD9k5puXc0ajyW4NL0OZ9lX3+3m06kmXDTZAU5R1ph0ZBstdtonXwCJWiGrkWaRvfhN96MwKBgQDS5JJeHxV5n30gW5ox9kryjN2XA8CDyHZUiAVkytA6OkuK/zcooD17R+YlDkmOycjqnlUIfWcH4s9yq0AnQTc6otY/7W5xR8+4gavK7zN0Q1ixKi5CVk+ZDzy72yVHUE/m+9r3uWxgV+MexZ9tdpQ+684EQdwB8vckk+Jr1G07EwKBgQDR5s5gSVE+nFK/ZUZf2yBrkRbQZsQrGRel6aBrA2N7LUAASCfK9Hbgh4QfMJ8FW93vSula/u9ne24+t38+jI4GqXpZ3Kh3Ln4OSHKnWOIQTsjRMv/dYiQCBtxRkfP2/9qcedU9OX9vhrx6iLSzawDs3L+iv9PSJriOTjphBn3UyQKBgE7//KxxbHQBALhsWBi7MFwn1KJLb4RuRZVo1sxpBROq3r2U2S7Ix/80ccwTzA5HHJJ2+VeS0lOr7RYBfKi3z16RvTx5TtP0mKV/PcFpVZcJ22GScX28I1ks0g11DEPom+XlFqORvD1i7tuKICy7LNFdN/F0UlwQjfAPzdOi4cAtAoGBALFlbekjnlqScv6tntKXh1jgy6tGx7fGth4zD0Y00DDNy5f9FTGfQzpLLop7P2sscZ1hJu742cSGFHl8zG4lUgcn463HXUe9O7liRg095eDXbXbrzwvIe06lJveIV4V9ZDw0K5nUAv92TxDC6v/tiPDU1gzof1pSMI2US7vmIKgM
+  public-key: MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAwHQ3nXY/YCQOVuwYId9u58QKA4geE6F8NW2+BBxhyk9LUpiKrBhLpTaDmInSeaOY/Z+uE/bSl+fpO2Xs9hR/zKOM4CE3tmk8nWiZbnNMN2/mMncx5DmoAQJw5PSb0mW40+LeGiVTRxUufkqVIql0kJgKqBqIyeyk6ui+9SPUkF5TkvVXwGcgCUTnkypl6Veg2dMRweKK5VUZi4QJcKuav1hPbnA22iruP0EnFny7Owp9xA7NN71Y3iw9BM8XaT8JtFxGmZ1Xtq17+QSWFE4hofbDbd0Lc3+BTENPyRWMGX+1ngs39VW+u3x1UyLPMplqIO+LzHp3Ci4GAFLgoXbSyQIDAQAB
+
 
 kafka:
   enabled: true

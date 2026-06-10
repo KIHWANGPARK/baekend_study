@@ -30,6 +30,7 @@ public class SecurityConfig {
                                 .requestMatchers("/api/**").permitAll()
 //                                .requestMatchers(HttpMethod.POST, "/api/**").permitAll()
                                 .requestMatchers("/actuator/**").permitAll()
+                                .anyRequest().permitAll()
 //                                .requestMatchers("/api/authorizations/**").permitAll()
                 )
 //                .addFilterBefore(jwtFilter, UsernamePasswordAuthenticationFilter.class)

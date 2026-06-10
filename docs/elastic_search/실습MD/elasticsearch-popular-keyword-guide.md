@@ -173,8 +173,8 @@ public interface SearchKeywordUsecase {
 메서드 예시:
 
 ```java
-public void recordKeyword(String keyword)
-public PopularKeywordResponse getPopularKeywords(int days, int size)
+public void recordKeyword(String keyword);
+public PopularKeywordResponse getPopularKeywords(int days, int size);
 ```
 
 ##### `recordKeyword`
